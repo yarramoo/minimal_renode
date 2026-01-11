@@ -1,0 +1,15 @@
+using sysbus
+
+mach create "stm32"
+machine LoadPlatformDescription @platforms/cpus/stm32f4.repl
+
+sysbus WriteDoubleWord 0x4000440C 0x200C
+
+# Load binary
+sysbus LoadELF @target/thumbv7em-none-eabihf/release/renode
+
+# Show UART2 output in analyzer window
+showAnalyzer sysbus.usart2
+
+# Start
+start
